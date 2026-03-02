@@ -1,0 +1,50 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Charity Clothing Pre-Donation Checker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 900px; margin: 30px auto; padding: 0 16px; }
+    .card { border: 1px solid #ddd; border-radius: 12px; padding: 18px; }
+    label { display:block; margin-top: 12px; font-weight: 600; }
+    input, select, textarea { width: 100%; padding: 10px; margin-top: 6px; border-radius: 8px; border: 1px solid #ccc; }
+    button { margin-top: 16px; padding: 10px 14px; border: 0; border-radius: 10px; cursor: pointer; }
+    .flash { background: #fff3cd; border: 1px solid #ffeeba; padding: 10px; border-radius: 8px; margin-bottom: 12px; }
+    small { color: #555; }
+  </style>
+</head>
+<body>
+  <h1>Charity Clothing Pre-Donation Checker</h1>
+  <p>Upload a clothing photo. This prototype saves the image and logs your label for dataset building.</p>
+
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      {% for msg in messages %}
+        <div class="flash">{{ msg }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <div class="card">
+    <form action="/upload" method="post" enctype="multipart/form-data">
+      <label>Upload a clothing photo</label>
+      <input type="file" name="photo" accept=".png,.jpg,.jpeg,.webp" required />
+
+      <label>Manual condition label (optional)</label>
+      <select name="label">
+        <option value="">(None)</option>
+        <option value="sellable">Sellable</option>
+        <option value="recyclable">Recyclable</option>
+        <option value="unusable">Unusable</option>
+      </select>
+
+      <label>Notes (optional)</label>
+      <textarea name="notes" rows="3" placeholder="e.g., small stain near sleeve"></textarea>
+
+      <button type="submit">Upload</button>
+      <p><small>Images are saved to <b>static/uploads</b> and logged in <b>data/submissions.csv</b>.</small></p>
+    </form>
+  </div>
+</body>
+</html>

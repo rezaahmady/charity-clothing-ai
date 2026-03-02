@@ -1,0 +1,18 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environment
+.venv/
+
+# Uploaded images
+static/uploads/
+
+# Dataset file
+data/submissions.csv
+
+# Mac system files
+.DS_Store
+
+# Environment variables
+.env

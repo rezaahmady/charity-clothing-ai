@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Upload Saved</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 900px; margin: 30px auto; padding: 0 16px; }
+    .card { border: 1px solid #ddd; border-radius: 12px; padding: 18px; }
+    img { max-width: 100%; border-radius: 12px; border: 1px solid #eee; margin-top: 12px; }
+    a { display:inline-block; margin-top: 14px; }
+  </style>
+</head>
+<body>
+  <h1>Upload Saved ✅</h1>
+
+  <div class="card">
+    <p><strong>Filename:</strong> {{ filename }}</p>
+    <p><strong>Manual label:</strong> {{ label if label else "Not provided" }}</p>
+    <p><strong>Notes:</strong> {{ notes if notes else "None" }}</p>
+
+    <img src="{{ url_for('static', filename='uploads/' + filename) }}" alt="Uploaded clothing image" />
+  </div>
+
+  <a href="/">Upload another</a>
+</body>
+</html>
