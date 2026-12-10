@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Step 4: Add Notes | Charity Clothing AI</title>
+    <style>
+        :root {
+            --bg: #f4f7ff;
+            --surface: #ffffff;
+            --primary: #4f5ce4;
+            --text: #1b2330;
+            --muted: #60708c;
+            --border: rgba(79, 92, 228, 0.12);
+            --shadow: 0 24px 60px rgba(47, 75, 201, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: radial-gradient(circle at top left, rgba(79, 92, 228, 0.15), transparent 24%),
+                        var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        .page {
+            width: min(680px, calc(100% - 32px));
+            margin: 0 auto;
+            padding: 40px 0;
+        }
+
+        .header {
+            margin-bottom: 32px;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 12px;
+        }
+
+        .header p {
+            color: var(--muted);
+            font-size: 0.98rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(79, 92, 228, 0.1);
+            border-radius: 999px;
+            margin-bottom: 24px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            width: 100%;
+            height: 100%;
+            background: var(--primary);
+            border-radius: 999px;
+        }
+
+        .card {
+            background: var(--surface);
+            border-radius: 26px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            padding: 32px;
+        }
+
+        .field-group {
+            display: grid;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        label {
+            font-size: 0.96rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        textarea {
+            width: 100%;
+            padding: 16px 18px;
+            font-size: 0.98rem;
+            border-radius: 16px;
+            border: 1px solid #d9e2ff;
+            background: #fafbff;
+            color: var(--text);
+            font-family: inherit;
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .info-box {
+            padding: 20px 22px;
+            border-radius: 18px;
+            border: 1px solid rgba(79, 92, 228, 0.12);
+            background: #f6f8ff;
+            color: var(--text);
+            font-size: 0.96rem;
+            line-height: 1.7;
+            margin-top: 16px;
+        }
+
+        .button-row {
+            display: flex;
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .button-row button,
+        .button-row a {
+            flex: 1;
+            padding: 16px 22px;
+            border-radius: 16px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            transition: transform 0.2s ease;
+        }
+
+        .button-row button {
+            background: linear-gradient(135deg, var(--primary), #6575f9);
+            color: white;
+            box-shadow: 0 18px 28px rgba(79, 92, 228, 0.18);
+        }
+
+        .button-row button:hover {
+            transform: translateY(-2px);
+        }
+
+        .button-row a {
+            background: #f4f6ff;
+            color: var(--text);
+            box-shadow: 0 10px 18px rgba(15, 23, 42, 0.06);
+        }
+
+        @media (max-width: 680px) {
+            .page { padding: 24px 0; }
+            .card { padding: 24px; }
+            .button-row { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <main class="page">
+        <div class="header">
+            <h1>Add any additional notes</h1>
+            <p>Describe stains, damage, or other observations about this item.</p>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill"></div>
+        </div>
+
+        <div class="card">
+            <form method="post">
+                <div class="field-group">
+                    <label for="notes">Notes (optional)</label>
+                    <textarea id="notes" name="notes" placeholder="e.g. small tear at collar, light discoloration, missing button"></textarea>
+                </div>
+                <div class="info-box">
+                    Your notes will be included in the final report and help with recordkeeping.
+                </div>
+                
+                <div class="button-row">
+                    <a href="/step3">← Back</a>
+                    <button type="submit">Get analysis</button>
+                </div>
+            </form>
+        </div>
+    </main>
+</body>
+</html>

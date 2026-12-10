@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Charity Clothing AI Checker</title>
+    <style>
+        :root {
+            --bg: #f4f7ff;
+            --surface: #ffffff;
+            --primary: #4f5ce4;
+            --text: #1b2330;
+            --muted: #60708c;
+            --border: rgba(79, 92, 228, 0.12);
+            --shadow: 0 24px 60px rgba(47, 75, 201, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: radial-gradient(circle at top left, rgba(79, 92, 228, 0.15), transparent 24%),
+                        radial-gradient(circle at bottom right, rgba(101, 113, 255, 0.12), transparent 18%),
+                        var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        .page {
+            width: min(1180px, calc(100% - 32px));
+            margin: 0 auto;
+            padding: 32px 0 48px;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+            gap: 32px;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+
+        .hero-panel {
+            padding: 32px 36px;
+            background: rgba(255,255,255,0.96);
+            border-radius: 30px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+        }
+
+        .hero-panel h1 {
+            font-size: clamp(2.4rem, 2.2vw, 3.2rem);
+            margin-bottom: 18px;
+            letter-spacing: -0.04em;
+        }
+
+        .hero-panel p {
+            max-width: 680px;
+            font-size: 1rem;
+            color: var(--muted);
+            margin-bottom: 24px;
+            line-height: 1.7;
+        }
+
+        .hero-panel p strong {
+            color: var(--text);
+        }
+
+        .hero-panel .pill-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 24px;
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 18px;
+            border-radius: 18px;
+            background: #f6f8ff;
+            border: 1px solid rgba(79, 92, 228, 0.08);
+            color: var(--text);
+            font-size: 0.98rem;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 28px;
+            background: linear-gradient(135deg, var(--primary), #6575f9);
+            color: white;
+            text-decoration: none;
+            border-radius: 18px;
+            font-weight: 700;
+            box-shadow: 0 18px 28px rgba(79, 92, 228, 0.18);
+            transition: transform 0.2s ease;
+            margin-top: 24px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+        }
+
+        .hero-image {
+            background: linear-gradient(180deg, rgba(79,92,228,0.12) 0%, rgba(101,113,255,0.04) 100%);
+            border-radius: 30px;
+            padding: 28px;
+            display: grid;
+            place-items: center;
+            box-shadow: var(--shadow);
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 520px;
+            display: block;
+        }
+
+        @media (max-width: 900px) {
+            .hero { grid-template-columns: 1fr; }
+            .hero-panel { padding: 24px; }
+        }
+
+        @media (max-width: 680px) {
+            .page { padding: 20px 0 32px; }
+            .pill-list { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <main class="page">
+        <section class="hero">
+            <div class="hero-panel">
+                <h1>Smart Clothing Donation Assessment</h1>
+                <p>This application helps donation centres evaluate clothing items quickly using AI computer vision. Upload a clear photo, provide item details, and the system will classify condition, detect defects, and recommend whether the item should be resold, recycled, or disposed of.</p>
+                <div class="pill-list">
+                    <div class="pill">Quick condition review</div>
+                    <div class="pill">Defect detection</div>
+                    <div class="pill">Resale recommendations</div>
+                    <div class="pill">Professional workflow</div>
+                </div>
+                <a href="/step1" class="cta-button">Start assessment</a>
+            </div>
+            <div class="hero-image">
+                <img src="{{ url_for('static', filename='hero-illustration.svg') }}" alt="Clothing donation assessment">
+            </div>
+        </section>
+    </main>
+</body>
+</html>
